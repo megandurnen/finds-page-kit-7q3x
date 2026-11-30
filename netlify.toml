@@ -1,0 +1,15 @@
+[build]
+  publish = "public"
+
+[functions]
+  directory = "netlify/functions"
+  node_bundler = "esbuild"
+
+# Shown to the buyer on the Deploy to Netlify screen.
+[template.environment]
+  ADMIN_PASSWORD = "Pick a password for editing your page"
+
+[[redirects]]
+  from = "/admin"
+  to = "/?edit=1"
+  status = 302
