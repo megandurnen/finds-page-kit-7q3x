@@ -1,0 +1,624 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>My Finds</title>
+<!--HEAD-->
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:opsz,wght@9..40,400;9..40,500;9..40,700&family=DM+Serif+Display&display=swap" rel="stylesheet">
+<style>
+/* VOICE warm and personal, a friend's camera roll with the receipts attached
+   IDEA a boutique lookbook: every photo wears a little hang tag, tap it and the list of everything in it opens
+   PICTURE the 4:5 photo grid with white hang tags; the detail view is the photo beside its numbered shopping list
+   COLOUR one header band colour picked in Page settings (burgundy, black, navy, sage, mocha, plum), white ground, a pale tint of it as support, one sharp pop; night is the band colour near black
+   TYPE DM Serif Display for the name and titles, DM Sans for everything else
+   LAYOUT laptop: burgundy band with name and buttons, filter row, 4-up grid; phone: 2-up grid like a camera roll, detail stacks photo over list */
+:root{color-scheme:light dark;--c:#7a1530;--t:#f7cdd6;--r:#e2557f}
+:root[data-accent=black]{--c:#1c1a1a;--t:#ece3d9;--r:#b48a64}
+:root[data-accent=navy]{--c:#1f2d52;--t:#dbe4f6;--r:#5b7fd6}
+:root[data-accent=sage]{--c:#4a5b45;--t:#dfe8d3;--r:#7e9a6c}
+:root[data-accent=mocha]{--c:#5a3d30;--t:#f0dfd0;--r:#c4875e}
+:root[data-accent=plum]{--c:#4a2347;--t:#eed7ec;--r:#b85aa9}
+:root{--bg:light-dark(#ffffff,color-mix(in srgb,var(--c) 10%,#0b0b0b));--ink:light-dark(#1f1618,#f6eff1);--mute:light-dark(#6b5e62,#b9adb1);--line:light-dark(color-mix(in srgb,var(--t) 60%,#fff),color-mix(in srgb,var(--c) 32%,#1a1a1a));--soft:light-dark(color-mix(in srgb,var(--t) 28%,#fff),color-mix(in srgb,var(--c) 18%,#0e0e0e));--band:light-dark(var(--c),color-mix(in srgb,var(--c) 40%,#050505));--blush:var(--t);--rose:var(--r);--deep:color-mix(in srgb,var(--c) 72%,#000);--acc:light-dark(var(--c),var(--t));--onacc:light-dark(#ffffff,color-mix(in srgb,var(--c) 70%,#000));--shadow:light-dark(color-mix(in srgb,var(--c) 18%,transparent),rgba(0,0,0,.55))}
+:root[data-theme=light]{color-scheme:light}
+:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html,body{margin:0}
+body{background:var(--bg);color:var(--ink);font:16px/1.55 "DM Sans",system-ui,sans-serif;overflow-x:clip}
+img{display:block;max-width:100%}
+button,input{font:inherit;color:inherit}
+a{color:inherit}
+:focus-visible{outline:3px solid var(--rose);outline-offset:2px}
+[hidden]{display:none!important}
+.wrap{max-width:1240px;margin:0 auto}
+.band{padding:clamp(28px,4vw,56px) max(5vw,16px)}
+.serif,h1,h2{font-family:"DM Serif Display",Georgia,serif;font-weight:400}
+.hero{background:var(--band);color:#fff;position:relative;overflow:hidden}
+.hero::after{content:"";position:absolute;right:-90px;top:-130px;width:360px;height:360px;border-radius:50%;background:radial-gradient(circle,color-mix(in srgb,var(--t) 26%,transparent),transparent 70%);pointer-events:none}
+.top{display:flex;justify-content:space-between;align-items:flex-end;gap:20px;flex-wrap:wrap;position:relative;z-index:1}
+.hgrid{display:grid;grid-template-columns:minmax(0,1fr);gap:clamp(22px,3.5vw,48px);align-items:center;position:relative;z-index:1}
+.hgrid.has-cover{grid-template-columns:minmax(0,1fr) clamp(220px,24vw,300px)}
+.has-cover .top{flex-direction:column;align-items:flex-start}
+.cover{margin:0;order:2;aspect-ratio:4/5;border-radius:22px;overflow:hidden;border:6px solid #fff;background:var(--blush);box-shadow:0 22px 48px -18px rgba(0,0,0,.55);transform:rotate(2deg)}
+.cover img{width:100%;height:100%;object-fit:cover;object-position:50% 30%}
+.covpick{display:flex;gap:12px;align-items:center;flex-wrap:wrap}
+.swatches{display:flex;flex-wrap:wrap;gap:8px}
+.sw{display:inline-flex;align-items:center;gap:8px;min-height:40px;padding:6px 14px 6px 6px;border-radius:999px;border:1px solid var(--line);background:var(--bg);font-weight:700;font-size:14px;cursor:pointer}
+.sw i{width:28px;height:28px;border-radius:50%;background:var(--sc);box-shadow:inset 0 0 0 1px rgba(255,255,255,.25)}
+.sw[aria-checked=true]{border-color:var(--ink);box-shadow:0 0 0 1px var(--ink)}
+.ebtns{display:flex;gap:10px;flex-wrap:wrap;justify-content:center}
+#login,#confirm{width:min(460px,94vw)}
+#login form{padding:28px}
+.linkbtn{background:none;border:0;padding:4px 0;min-height:32px;font:inherit;color:inherit;text-decoration:underline;text-underline-offset:3px;cursor:pointer}
+h1{margin:0;font-size:clamp(38px,5.4vw,52px);line-height:1.05;color:var(--blush);text-wrap:balance}
+.tagline{margin:10px 0 0;max-width:34em;font-size:17px;color:rgba(255,255,255,.86)}
+.hbtns{display:flex;gap:10px;flex-wrap:wrap}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:6px;min-height:44px;padding:10px 18px;border-radius:999px;border:1px solid transparent;font:700 15px/1 "DM Sans",sans-serif;text-decoration:none;cursor:pointer;white-space:nowrap}
+.btn:hover{filter:brightness(.95)}
+.btn:disabled{opacity:.6;cursor:wait}
+.blush{background:var(--blush);color:var(--deep)}
+.clear{background:transparent;border-color:rgba(255,255,255,.45);color:#fff}
+.acc{background:var(--acc);color:var(--onacc)}
+.ghost{background:transparent;border-color:var(--line)}
+.danger{background:transparent;border-color:var(--line);color:#b4235a}
+.mini{min-height:40px;padding:8px 14px;font-size:14px}
+.bar{position:sticky;top:0;z-index:4;background:var(--bg);border-bottom:1px solid var(--line);padding:12px max(5vw,16px)}
+.barin{display:flex;gap:12px;align-items:center;flex-wrap:wrap}
+.chips{display:flex;gap:8px;overflow-x:auto;scrollbar-width:none;flex:1 1 300px}
+.chips:empty{display:none}
+.chip{flex:none;min-height:40px;padding:8px 16px;border-radius:999px;border:1px solid var(--line);background:var(--bg);font-weight:700;font-size:14px;cursor:pointer}
+.chip[aria-pressed=true]{background:var(--acc);border-color:var(--acc);color:var(--onacc)}
+.search{flex:0 1 260px;min-height:44px;border:1px solid var(--line);border-radius:999px;padding:10px 16px;background:var(--soft);font-size:16px;margin-left:auto}
+.search:focus{outline:none;border-color:var(--acc)}
+.sum{font-size:14px;color:var(--mute);font-weight:700;white-space:nowrap}
+.status{color:var(--mute);margin:0 0 16px}
+.status:empty{display:none}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,220px),1fr));gap:32px 20px}
+.card{display:flex;flex-direction:column;gap:10px}
+.open{position:relative;display:block;width:100%;padding:0;border:0;border-radius:18px;overflow:hidden;aspect-ratio:4/5;cursor:pointer;background:linear-gradient(160deg,var(--blush),var(--soft));box-shadow:0 1px 2px var(--shadow),0 14px 30px -16px var(--shadow);transition:transform .3s ease}
+.card:hover .open{transform:translateY(-3px)}
+.open img{width:100%;height:100%;object-fit:cover}
+.ntag{position:absolute;left:10px;bottom:10px;display:inline-flex;align-items:center;gap:8px;background:#fff;color:var(--deep);font:700 13px/1 "DM Sans",sans-serif;padding:8px 12px 8px 10px;border-radius:999px;box-shadow:0 4px 14px rgba(40,5,15,.25)}
+.ntag i{width:8px;height:8px;border-radius:50%;background:var(--rose);box-shadow:0 0 0 3px var(--t)}
+.meta{padding:0 4px}
+.meta h3{margin:0;font:700 16px/1.3 "DM Sans",sans-serif}
+.meta p{margin:2px 0 0;font-size:14px;color:var(--mute)}
+.empty{grid-column:1/-1;display:grid;justify-items:center;text-align:center;gap:12px;padding:48px 20px;border:1px dashed var(--line);border-radius:22px;color:var(--mute)}
+.empty h3{margin:0;font-size:30px;line-height:1.1;color:var(--ink)}
+.empty p{margin:0;max-width:30em}
+.demo{position:relative;width:150px;aspect-ratio:4/5;border-radius:16px;margin-bottom:6px;background:linear-gradient(160deg,var(--blush),var(--rose));box-shadow:0 14px 30px -16px var(--shadow)}
+.dot{position:absolute;width:16px;height:16px;border-radius:50%;background:#fff;box-shadow:0 0 0 5px rgba(255,255,255,.45)}
+dialog{border:0;padding:0;border-radius:24px;overflow:hidden;background:var(--bg);color:var(--ink);width:min(1080px,94vw);max-width:94vw;max-height:92vh;box-shadow:0 24px 64px rgba(0,0,0,.3)}
+dialog::backdrop{background:rgba(14,10,12,.55);backdrop-filter:blur(4px)}
+.x{position:absolute;top:12px;right:12px;z-index:3;width:44px;height:44px;border-radius:50%;border:1px solid var(--line);background:var(--bg);cursor:pointer;font-size:22px;line-height:1}
+.v{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);max-height:92vh}
+.media{position:relative;background:var(--soft);display:flex;flex-direction:column;min-height:260px}
+.slides{flex:1;display:flex;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none}
+.slides>div{flex:0 0 100%;display:grid;place-items:center;padding:clamp(12px,2vw,24px);scroll-snap-align:center}
+.slides img{max-height:calc(92vh - 48px);border-radius:14px;box-shadow:0 18px 44px -18px rgba(40,10,25,.45)}
+.nav{position:absolute;bottom:12px;left:0;right:0;display:flex;justify-content:center;gap:10px;align-items:center;font-size:13px;font-weight:700}
+.nav span{background:var(--bg);padding:5px 12px;border-radius:999px}
+.nav button{width:44px;height:44px;border-radius:50%;border:1px solid var(--line);background:var(--bg);cursor:pointer;font-size:20px}
+.vb{padding:32px clamp(18px,3vw,36px);overflow-y:auto;display:flex;flex-direction:column;gap:14px}
+.vb>:first-child{padding-right:48px}
+.vcat{margin:0;font-size:14px;font-weight:700;color:var(--acc)}
+.vb h2{margin:0;font-size:clamp(30px,3.2vw,40px);line-height:1.05;text-wrap:balance}
+.vsub{margin:-4px 0 4px;color:var(--mute)}
+.items{list-style:none;margin:0;padding:0;display:grid;gap:10px}
+.item{display:grid;grid-template-columns:56px minmax(0,1fr) auto;gap:14px;align-items:center;padding:10px;border:1px solid var(--line);border-radius:16px;text-decoration:none;background:var(--bg);transition:border-color .2s}
+.item:hover{border-color:var(--acc)}
+.ith{width:56px;height:56px;border-radius:12px;overflow:hidden;background:var(--soft);display:grid;place-items:center;font:400 22px/1 "DM Serif Display",Georgia,serif;color:var(--acc)}
+.ith img{width:100%;height:100%;object-fit:cover}
+.itx b{display:block;font-weight:700;line-height:1.3;overflow-wrap:anywhere}
+.itx small{display:block;color:var(--mute);font-size:14px;line-height:1.35;margin-top:2px}
+.go{background:var(--acc);color:var(--onacc);font-weight:700;font-size:14px;padding:10px 16px;border-radius:999px;white-space:nowrap}
+.disc{margin:0;font-size:13px;color:var(--mute)}
+.edits{display:flex;gap:8px;padding-top:14px;border-top:1px solid var(--line)}
+form{padding:32px clamp(18px,3vw,36px);display:grid;gap:16px;max-width:720px;margin:0 auto;max-height:92vh;overflow-y:auto}
+form h2{margin:0;font-size:30px;line-height:1.1;padding-right:48px}
+label,.lbl{display:grid;gap:6px;font-weight:700;font-size:14px}
+label small,.hint{font-weight:500;color:var(--mute);font-size:13px}
+.hint{margin:0}
+.in{width:100%;min-height:44px;border:1px solid var(--line);border-radius:12px;padding:10px 12px;background:var(--bg);font-size:16px;font-weight:500}
+.in:focus{border-color:var(--acc);outline:none}
+.two{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:12px}
+.drop{border:1px dashed var(--line);border-radius:12px;padding:14px;display:grid;gap:10px;text-align:center;color:var(--mute);font-size:14px}
+.drop.over{border-color:var(--acc);background:var(--soft)}
+.thumbs{display:flex;flex-wrap:wrap;gap:10px}
+.thumbs:empty{display:none}
+.thumb{position:relative;width:84px;height:105px;border-radius:10px;overflow:hidden;background:var(--soft)}
+.thumb img{width:100%;height:100%;object-fit:cover}
+.thumb button{position:absolute;top:4px;right:4px;width:28px;height:28px;border-radius:8px;border:0;background:rgba(0,0,0,.72);color:#fff;cursor:pointer}
+.thumb .cov{position:absolute;bottom:4px;left:4px;font-size:11px;font-weight:700;background:#fff;color:#111;border-radius:6px;padding:1px 6px}
+.thumb.busy{display:grid;place-items:center;font-size:12px}
+.irows{display:grid;gap:12px}
+.irow{display:grid;grid-template-columns:72px minmax(0,1fr) 40px;gap:10px;align-items:start;padding:12px;border:1px solid var(--line);border-radius:14px;background:var(--soft)}
+.iph{width:72px;height:72px;padding:0;border-radius:12px;border:1px dashed var(--line);background:var(--bg);overflow:hidden;cursor:pointer;font-size:12px;font-weight:700;color:var(--mute)}
+.iph img{width:100%;height:100%;object-fit:cover}
+.ifields{display:grid;gap:8px}
+.irm{width:40px;height:40px;border-radius:10px;border:1px solid var(--line);background:var(--bg);cursor:pointer;font-size:18px}
+.err{color:#b4235a;font-weight:700;margin:0;font-size:14px}
+.err:empty{display:none}
+.foot{display:flex;gap:10px;justify-content:flex-end;flex-wrap:wrap}
+.small{max-width:420px;padding:26px;display:grid;gap:12px}
+.small h2{margin:0;font-size:24px}
+.small p{margin:0;color:var(--mute);font-size:15px}
+footer{display:flex;flex-wrap:wrap;justify-content:space-between;gap:8px;padding:22px max(5vw,16px);margin-top:clamp(24px,4vw,48px);font-size:14px;color:var(--deep);background:var(--blush)}
+#toast{position:fixed;left:50%;bottom:24px;transform:translate(-50%,16px);opacity:0;background:var(--ink);color:var(--bg);padding:11px 16px;border-radius:999px;font-weight:700;font-size:14px;transition:.2s;pointer-events:none;z-index:9}
+#toast.on{opacity:1;transform:translate(-50%,0)}
+@media(max-width:860px){.v{grid-template-columns:minmax(0,1fr);overflow-y:auto}.vb{overflow:visible}.slides img{max-height:52vh}}
+@media(max-width:720px){.hgrid.has-cover{grid-template-columns:minmax(0,1fr)}.cover{order:0;aspect-ratio:5/4;transform:none;border-width:4px;border-radius:18px}.cover img{object-position:50% 22%}}
+@media(max-width:600px){.grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:22px 12px}.meta h3{font-size:14px}.ntag{font-size:12px;padding:7px 10px 7px 9px;left:8px;bottom:8px}.top{align-items:flex-start}.hbtns .btn{padding:10px 14px;font-size:14px}.search{flex:1 1 100%;margin-left:0}.sum{display:none}.item{grid-template-columns:48px minmax(0,1fr) auto;gap:10px}.ith{width:48px;height:48px}.go{padding:9px 12px}.irow{grid-template-columns:56px minmax(0,1fr) 40px}.iph{width:56px;height:56px}.two{grid-template-columns:minmax(0,1fr)}}
+@media(prefers-reduced-motion:reduce){*{transition:none!important}}
+</style>
+</head>
+<body>
+<header class="hero band">
+  <div class="wrap hgrid" id="hgrid">
+    <figure class="cover" id="cover" hidden><img id="coverImg" alt=""></figure>
+    <div class="top">
+    <div>
+      <h1 id="pname">My Finds</h1>
+      <p class="tagline" id="ptag">Everything I'm loving right now, all linked. Tap a photo to shop what's in it.</p>
+    </div>
+    <div class="hbtns">
+      <a class="btn blush" id="storeBtn" href="#" target="_blank" rel="noopener" hidden>Shop my storefront</a>
+      <button class="btn blush" id="addBtn" type="button" hidden>Add a look</button>
+      <button class="btn clear" id="setBtn" type="button" hidden>Page settings</button>
+      <button class="btn clear" id="outBtn" type="button" hidden>Log out</button>
+    </div>
+    </div>
+  </div>
+</header>
+
+<div class="bar" id="bar" hidden>
+  <div class="wrap barin">
+    <div class="chips" id="chips" role="group" aria-label="Categories"></div>
+    <input class="search" id="search" type="search" placeholder="Search finds" aria-label="Search finds" autocomplete="off">
+    <span class="sum" id="sum"></span>
+  </div>
+</div>
+
+<main class="band">
+  <div class="wrap">
+    <p class="status" id="status"></p>
+    <div class="grid" id="grid"></div>
+  </div>
+</main>
+
+<footer>
+  <span id="fdisc">As an Amazon Associate I earn from qualifying purchases.</span>
+  <span><span id="fname">My Finds</span> · <button class="linkbtn" id="loginBtn" type="button">Owner login</button></span>
+</footer>
+
+<dialog id="view" aria-label="Shop this look"><button class="x" type="button" data-close aria-label="Close">×</button><div id="vbody"></div></dialog>
+
+<dialog id="edit" aria-label="Edit look">
+  <button class="x" type="button" data-close aria-label="Close">×</button>
+  <form id="form" novalidate>
+    <h2 id="ftitle">Add a look</h2>
+    <div>
+      <span class="lbl">Photos <small>the first one is the cover</small></span>
+      <div class="drop" id="drop">
+        <div class="thumbs" id="thumbs"></div>
+        <div><button type="button" class="btn ghost mini" id="pick">Choose photos</button> or drop them here</div>
+        <input type="file" id="f-files" accept="image/*" multiple hidden>
+      </div>
+    </div>
+    <div class="two">
+      <label for="f-title">Caption <small>optional</small><input class="in" id="f-title" maxlength="100" placeholder="Cozy living room refresh"></label>
+      <label for="f-cat">Category <small>optional, makes a filter button</small><input class="in" id="f-cat" maxlength="40" list="catlist" placeholder="Home"></label>
+    </div>
+    <datalist id="catlist"></datalist>
+    <div class="lbl">What's in the photo <small>paste the product link straight from the app (Amazon or any shop), the extra text gets cleaned off</small></div>
+    <div class="irows" id="irows"></div>
+    <div><button type="button" class="btn ghost mini" id="addRow">+ Add another item</button></div>
+    <input type="file" id="f-iphoto" accept="image/*" hidden>
+    <p class="err" id="ferr"></p>
+    <div class="foot"><button type="button" class="btn ghost" data-close>Cancel</button><button class="btn acc" id="saveBtn">Save look</button></div>
+  </form>
+</dialog>
+
+<dialog id="sets" aria-label="Page settings">
+  <button class="x" type="button" data-close aria-label="Close">×</button>
+  <form id="sform" novalidate>
+    <h2>Page settings</h2>
+    <label for="s-name">Page name<input class="in" id="s-name" maxlength="60"></label>
+    <label for="s-tag">Short intro<input class="in" id="s-tag" maxlength="160"></label>
+    <div class="lbl" id="s-theme-l">Color</div>
+    <div class="swatches" id="swatches" role="radiogroup" aria-labelledby="s-theme-l"></div>
+    <label for="s-store">Storefront link <small>optional, adds a "Shop my storefront" button (Amazon, LTK, ShopMy and so on)</small><input class="in" id="s-store" inputmode="url" autocapitalize="off" autocorrect="off" spellcheck="false" placeholder="https://www.amazon.com/shop/yourname"></label>
+    <label for="s-disc">Disclosure line <small>shows in the footer and under every shopping list</small><input class="in" id="s-disc" maxlength="200"></label>
+    <div class="lbl">Cover photo <small>optional, shows at the top of the page</small></div>
+    <div class="covpick"><div class="thumbs" id="covThumb"></div><button type="button" class="btn ghost mini" id="covPick">Choose photo</button></div>
+    <input type="file" id="s-cover" accept="image/*" hidden>
+    <p class="err" id="serr"></p>
+    <div class="foot"><button type="button" class="btn ghost" data-close>Cancel</button><button class="btn acc" id="sBtn">Save</button></div>
+  </form>
+</dialog>
+
+<dialog id="confirm" aria-label="Confirm delete"><div class="small"><h2>Delete this look?</h2><p>It comes off the page for good.</p><div class="foot"><button class="btn ghost" type="button" data-close>Keep it</button><button class="btn acc" type="button" id="yesDel">Delete</button></div></div></dialog>
+<dialog id="login" aria-label="Owner login">
+  <button class="x" type="button" data-close aria-label="Close">×</button>
+  <form id="lform" class="small" novalidate>
+    <h2>Owner login</h2>
+    <p>Enter the password you picked when you set up this page.</p>
+    <label for="l-pw">Password<input class="in" id="l-pw" type="password" autocomplete="current-password"></label>
+    <p class="err" id="lerr"></p>
+    <div class="foot"><button type="button" class="btn ghost" data-close>Cancel</button><button class="btn acc" id="lBtn">Log in</button></div>
+  </form>
+</dialog>
+<div id="toast" role="status"></div>
+
+<!--DATA-->
+<script>
+{
+  const $ = s => document.querySelector(s);
+  const esc = v => String(v ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+  const safeUrl = u => typeof u === 'string' && /^https:\/\/\S+$/i.test(u.trim()) ? u.trim() : '';
+  const cleanUrl = raw => {
+    let u = String(raw || '').trim();
+    const m = u.match(/https?:\/\/\S+/i) || u.match(/(?:www\.)?(?:amzn\.\w+|a\.co|amazon\.[\w.]+)\/\S*/i);
+    if (m) u = m[0];
+    if (!/^https?:\/\//i.test(u) && /^(www\.|amzn\.|a\.co\/|amazon\.)/i.test(u)) u = 'https://' + u;
+    return u.replace(/^http:\/\//i, 'https://');
+  };
+  const isId = v => typeof v === 'string' && /^[a-z0-9-]{8,64}$/.test(v);
+  const src = id => '/img/' + encodeURIComponent(id);
+  const byNew = (a, b) => (b.createdAt || 0) - (a.createdAt || 0);
+  const count = l => (l.items || []).length;
+  const plural = (n, w) => `${n} ${w}${n === 1 ? '' : 's'}`;
+  const DEF = {name: 'My Finds', tagline: "Everything I'm loving right now, all linked. Tap a photo to shop what's in it.", store: '', cover: '', theme: 'burgundy', disc: 'As an Amazon Associate I earn from qualifying purchases.'};
+  const THEMES = [{k: 'burgundy', n: 'Burgundy', c: '#7a1530'}, {k: 'black', n: 'Black', c: '#1c1a1a'}, {k: 'navy', n: 'Navy', c: '#1f2d52'}, {k: 'sage', n: 'Sage', c: '#4a5b45'}, {k: 'mocha', n: 'Mocha', c: '#5a3d30'}, {k: 'plum', n: 'Plum', c: '#4a2347'}];
+  const themeOf = k => THEMES.some(t => t.k === k) ? k : 'burgundy';
+
+  let settings = {...DEF}, looks = [], fresh = false;
+  let token = '', canEdit = false, cat = '', q = '';
+  let editing = null, photos = [], rows = [], uploading = 0, delId = null, rowPick = -1;
+  let sCover = '', covBusy = false, sTheme = 'burgundy';
+
+  const keep = {
+    get() { try { return localStorage.getItem('shop-owner') || ''; } catch (e) { return ''; } },
+    set(v) { try { if (v) localStorage.setItem('shop-owner', v); else localStorage.removeItem('shop-owner'); } catch (e) {} }
+  };
+  const toast = t => {
+    const e = $('#toast'); e.textContent = t; e.classList.add('on');
+    clearTimeout(e._t); e._t = setTimeout(() => e.classList.remove('on'), 1800);
+  };
+  const err = t => { $('#ferr').textContent = t; };
+
+  const api = async (path, opts = {}) => {
+    const headers = {...(opts.headers || {})};
+    if (token) headers.Authorization = 'Bearer ' + token;
+    const r = await fetch(path, {...opts, headers, cache: 'no-store'});
+    let body = null;
+    try { body = await r.json(); } catch (e) {}
+    if (!r.ok) { const x = new Error((body && body.error) || 'Something went wrong. Try again.'); x.status = r.status; throw x; }
+    return body;
+  };
+  const lostLogin = x => { if (x && x.status === 401) { token = ''; keep.set(''); canEdit = false; render(); } };
+
+  const shrink = async f => {
+    try {
+      const bmp = await createImageBitmap(f);
+      const k = Math.min(1, 1600 / Math.max(bmp.width, bmp.height));
+      const c = document.createElement('canvas');
+      c.width = Math.round(bmp.width * k); c.height = Math.round(bmp.height * k);
+      const g = c.getContext('2d');
+      g.fillStyle = '#fff'; g.fillRect(0, 0, c.width, c.height); g.drawImage(bmp, 0, 0, c.width, c.height);
+      const b = await new Promise(res => c.toBlob(res, 'image/jpeg', 0.85));
+      if (b) return b;
+    } catch (e) {}
+    return f;
+  };
+  const upload = async f => {
+    const b = await shrink(f);
+    if (b.size > 4.5 * 1024 * 1024) throw new Error('That photo is too big. Try a smaller one.');
+    const r = await api('/api/upload', {method: 'POST', headers: {'Content-Type': b.type || 'image/jpeg'}, body: b});
+    return r.id;
+  };
+
+  const applySettings = () => {
+    const name = settings.name || DEF.name;
+    $('#pname').textContent = name; $('#fname').textContent = name; document.title = name;
+    $('#ptag').textContent = settings.tagline || ''; $('#ptag').hidden = !settings.tagline;
+    const u = safeUrl(settings.store);
+    $('#storeBtn').hidden = !u; if (u) $('#storeBtn').href = u;
+    const hasCv = isId(settings.cover);
+    $('#cover').hidden = !hasCv; $('#hgrid').classList.toggle('has-cover', hasCv);
+    if (hasCv) { $('#coverImg').src = src(settings.cover); $('#coverImg').alt = name; }
+    document.documentElement.dataset.accent = themeOf(settings.theme);
+    $('#fdisc').textContent = settings.disc || '';
+  };
+  const renderSwatches = () => {
+    $('#swatches').innerHTML = THEMES.map(t => `<button type="button" class="sw" role="radio" aria-checked="${t.k === sTheme}" data-tp="${t.k}" style="--sc:${t.c}"><i></i>${t.n}</button>`).join('');
+  };
+  const renderCov = () => {
+    $('#covThumb').innerHTML = covBusy ? '<div class="thumb busy">Uploading...</div>'
+      : sCover ? `<div class="thumb"><img src="${esc(src(sCover))}" alt=""><button type="button" data-covrm aria-label="Remove cover photo">×</button></div>` : '';
+    $('#covPick').textContent = sCover ? 'Change photo' : 'Choose photo';
+  };
+
+  const EMPTY_OWNER = `<div class="empty"><div class="demo"><span class="dot" style="left:26%;top:24%"></span><span class="dot" style="left:62%;top:44%"></span><span class="dot" style="left:34%;top:62%"></span><span class="ntag"><i></i>3 finds</span></div><h3 class="serif">Make it yours</h3><p>Start in Page settings: add your name, pick a color and drop in a cover photo. Then add your first look, one photo with as many links as you want. People tap the photo and shop everything in it.</p><div class="ebtns"><button class="btn ghost" type="button" data-settings>Page settings</button><button class="btn acc" type="button" data-add>Add a look</button></div></div>`;
+  const EMPTY_NEW = `<div class="empty"><h3 class="serif">Your shop page is live</h3><p>Log in with the password you picked when you set it up, then make it yours.</p><button class="btn acc" type="button" data-login>Owner login</button></div>`;
+  const EMPTY_VISITOR = `<div class="empty"><h3 class="serif">New finds are on the way</h3><p>Check back soon.</p></div>`;
+
+  const visible = () => looks.filter(l => {
+    if (cat && (l.category || '').trim().toLowerCase() !== cat) return false;
+    if (!q) return true;
+    return [l.title, l.category, ...(l.items || []).flatMap(i => [i.name, i.note])].join(' ').toLowerCase().includes(q);
+  });
+
+  const renderChips = () => {
+    const cats = [];
+    for (const l of looks) { const c = (l.category || '').trim(); if (c && !cats.some(x => x.toLowerCase() === c.toLowerCase())) cats.push(c); }
+    if (cat && !cats.some(x => x.toLowerCase() === cat)) cat = '';
+    $('#chips').innerHTML = cats.length ? [`<button class="chip" type="button" data-cat="" aria-pressed="${!cat}">All</button>`,
+      ...cats.map(c => `<button class="chip" type="button" data-cat="${esc(c.toLowerCase())}" aria-pressed="${cat === c.toLowerCase()}">${esc(c)}</button>`)].join('') : '';
+    $('#catlist').innerHTML = cats.map(c => `<option value="${esc(c)}">`).join('');
+  };
+
+  const render = () => {
+    $('#addBtn').hidden = !canEdit; $('#setBtn').hidden = !canEdit; $('#outBtn').hidden = !canEdit;
+    $('#loginBtn').hidden = canEdit;
+    $('#bar').hidden = !looks.length;
+    renderChips();
+    const finds = looks.reduce((s, l) => s + count(l), 0);
+    $('#sum').textContent = looks.length ? `${plural(looks.length, 'look')} · ${plural(finds, 'find')}` : '';
+    if (!looks.length) { $('#grid').innerHTML = canEdit ? EMPTY_OWNER : fresh ? EMPTY_NEW : EMPTY_VISITOR; return; }
+    const list = visible();
+    if (!list.length) { $('#grid').innerHTML = `<div class="empty"><h3 class="serif">Nothing matches that</h3><p>Try another word or tap All.</p></div>`; return; }
+    $('#grid').innerHTML = list.map(l => {
+      const k = count(l), img = (l.images || [])[0];
+      return `<article class="card">
+        <button class="open" type="button" data-open="${esc(l.id)}" aria-label="Shop this look${l.title ? ': ' + esc(l.title) : ''}">
+          ${isId(img) ? `<img src="${esc(src(img))}" alt="${esc(l.title || 'Look')}" loading="lazy">` : ''}
+          <span class="ntag"><i></i>${plural(k, 'find')}</span>
+        </button>
+        ${l.title || l.category ? `<div class="meta">${l.title ? `<h3>${esc(l.title)}</h3>` : ''}${l.category ? `<p>${esc(l.category)}</p>` : ''}</div>` : ''}
+      </article>`;
+    }).join('');
+  };
+
+  const openView = id => {
+    const l = looks.find(x => x.id === id); if (!l) return;
+    const imgs = (l.images || []).filter(isId), its = l.items || [];
+    $('#vbody').innerHTML = `<div class="v">
+      <div class="media">
+        <div class="slides" id="slides">${imgs.map((a, i) => `<div><img src="${esc(src(a))}" alt="${esc(l.title || 'Look')}, photo ${i + 1}"></div>`).join('')}</div>
+        ${imgs.length > 1 ? `<div class="nav"><button type="button" data-slide="-1" aria-label="Previous photo">‹</button><span id="pos">1 / ${imgs.length}</span><button type="button" data-slide="1" aria-label="Next photo">›</button></div>` : ''}
+      </div>
+      <div class="vb">
+        ${l.category ? `<p class="vcat">${esc(l.category)}</p>` : ''}
+        <h2>${esc(l.title || 'Shop this look')}</h2>
+        <p class="vsub">${plural(its.length, 'find')} in this photo. Tap one to shop it.</p>
+        <ol class="items">${its.map((it, i) => {
+          const u = safeUrl(it.url);
+          return `<li><a class="item"${u ? ` href="${esc(u)}"` : ''} target="_blank" rel="noopener sponsored">
+            <span class="ith">${isId(it.img) ? `<img src="${esc(src(it.img))}" alt="" loading="lazy">` : i + 1}</span>
+            <span class="itx"><b>${esc(it.name)}</b>${it.note ? `<small>${esc(it.note)}</small>` : ''}</span>
+            <span class="go">Shop</span></a></li>`;
+        }).join('')}</ol>
+        ${settings.disc ? `<p class="disc">${esc(settings.disc)}</p>` : ''}
+        ${canEdit ? `<div class="edits"><button class="btn ghost mini" type="button" data-edit="${esc(l.id)}">Edit look</button><button class="btn danger mini" type="button" data-del="${esc(l.id)}">Delete</button></div>` : ''}
+      </div>
+    </div>`;
+    const s = $('#slides');
+    if (s && imgs.length > 1) s.addEventListener('scroll', () => { $('#pos').textContent = `${Math.round(s.scrollLeft / s.clientWidth) + 1} / ${imgs.length}`; }, {passive: true});
+    if (!$('#view').open) $('#view').showModal();
+    if (location.hash !== '#' + id && /^[\w-]+$/.test(id)) location.hash = id;
+  };
+  const slide = dir => { const s = $('#slides'); if (s) s.scrollBy({left: dir * s.clientWidth, behavior: 'smooth'}); };
+
+  const setData = d => {
+    const s = (d && d.settings) || {}, ls = (d && Array.isArray(d.looks)) ? d.looks : [];
+    fresh = !Object.keys(s).length && !ls.length;
+    settings = {...DEF, ...s};
+    looks = [...ls].sort(byNew);
+    applySettings(); render();
+    if ($('#view').open) { const h = location.hash.slice(1); if (looks.some(x => x.id === h)) openView(h); else $('#view').close(); }
+  };
+  const send = async payload => setData(await api('/api/save', {method: 'POST', headers: {'Content-Type': 'application/json'}, body: JSON.stringify(payload)}));
+
+  const renderThumbs = () => {
+    $('#thumbs').innerHTML = photos.map((a, i) => `<div class="thumb"><img src="${esc(src(a))}" alt=""><button type="button" data-rm="${i}" aria-label="Remove photo">×</button>${i === 0 ? '<span class="cov">Cover</span>' : ''}</div>`).join('')
+      + (uploading - rows.filter(r => r.busy).length > 0 ? `<div class="thumb busy">Uploading...</div>` : '');
+  };
+
+  const blankRow = () => ({name: '', url: '', note: '', img: '', busy: false});
+  const syncRows = () => {
+    document.querySelectorAll('#irows .irow').forEach((r, i) => {
+      if (!rows[i]) return;
+      rows[i].name = r.querySelector('[data-f=name]').value;
+      rows[i].url = r.querySelector('[data-f=url]').value;
+      rows[i].note = r.querySelector('[data-f=note]').value;
+    });
+  };
+  const renderRows = () => {
+    $('#irows').innerHTML = rows.map((r, i) => `<div class="irow">
+      <button type="button" class="iph" data-iph="${i}" aria-label="${r.img ? 'Change' : 'Add'} photo for item ${i + 1}">${r.busy ? '...' : r.img ? `<img src="${esc(src(r.img))}" alt="">` : '+ Photo'}</button>
+      <div class="ifields">
+        <input class="in" data-f="name" value="${esc(r.name)}" placeholder="Item ${i + 1} name" aria-label="Item ${i + 1} name" maxlength="120">
+        <input class="in" data-f="url" value="${esc(r.url)}" inputmode="url" autocapitalize="off" autocorrect="off" spellcheck="false" placeholder="Product link" aria-label="Item ${i + 1} link">
+        <input class="in" data-f="note" value="${esc(r.note)}" placeholder="Note (optional)" aria-label="Item ${i + 1} note" maxlength="140">
+      </div>
+      <button type="button" class="irm" data-irm="${i}" aria-label="Remove item ${i + 1}">×</button>
+    </div>`).join('');
+  };
+
+  const openEdit = id => {
+    editing = id ? looks.find(x => x.id === id) : null;
+    $('#ftitle').textContent = editing ? 'Edit look' : 'Add a look';
+    $('#f-title').value = editing?.title || '';
+    $('#f-cat').value = editing?.category || '';
+    photos = [...(editing?.images || [])];
+    rows = (editing?.items || []).map(it => ({...blankRow(), name: it.name || '', url: it.url || '', note: it.note || '', img: it.img || ''}));
+    if (!rows.length) rows = [blankRow(), blankRow()];
+    err(''); renderThumbs(); renderRows();
+    if ($('#view').open) $('#view').close();
+    $('#edit').showModal();
+  };
+
+  const checkFile = (f, say) => {
+    if (!canEdit) { say('Log in to upload photos.'); return false; }
+    if (!f || !f.type.startsWith('image/')) return false;
+    if (f.size > 25 * 1024 * 1024) { say(`${f.name} is over 25 MB.`); return false; }
+    return true;
+  };
+
+  const addFiles = async files => {
+    for (const f of [...files]) {
+      if (!checkFile(f, err)) continue;
+      uploading++; renderThumbs();
+      try { photos.push(await upload(f)); }
+      catch (x) { lostLogin(x); err(x.message || 'A photo did not upload. Try it again.'); }
+      uploading--; renderThumbs();
+    }
+  };
+
+  const addRowPhoto = async (i, f) => {
+    if (!checkFile(f, err)) return;
+    syncRows(); const row = rows[i]; if (!row) return;
+    row.busy = true; uploading++; renderRows();
+    try { row.img = await upload(f); }
+    catch (x) { lostLogin(x); err(x.message || 'That photo did not upload. Try it again.'); }
+    row.busy = false; uploading--; syncRows(); renderRows();
+  };
+
+  const saveLook = async e => {
+    e.preventDefault();
+    if (!canEdit) return err('Log in to save.');
+    if (uploading) return err('Wait for the photos to finish uploading.');
+    syncRows();
+    if (!photos.length) return err('Add a photo of the look first.');
+    const items = [];
+    for (let i = 0; i < rows.length; i++) {
+      const r = rows[i], name = r.name.trim(), url = cleanUrl(r.url), note = r.note.trim();
+      if (!name && !url && !note && !r.img) continue;
+      if (!name) return err(`Item ${i + 1} needs a name.`);
+      if (!url) return err(`Item ${i + 1} needs a link.`);
+      if (!safeUrl(url)) return err(`The link for item ${i + 1} doesn't look right. It should start with https://`);
+      items.push({name, url, note, img: r.img || ''});
+    }
+    if (!items.length) return err('Add at least one item with a link.');
+    const look = {id: editing?.id || '', title: $('#f-title').value.trim(), category: $('#f-cat').value.trim(), images: photos, items, createdAt: editing?.createdAt || Date.now()};
+    const b = $('#saveBtn'); b.disabled = true; b.textContent = 'Saving...';
+    try { const was = editing; await send({action: 'look', look}); $('#edit').close(); toast(was ? 'Look updated' : 'Look added'); editing = null; }
+    catch (x) { lostLogin(x); err(x.message); }
+    b.disabled = false; b.textContent = 'Save look';
+  };
+
+  const openSettings = () => {
+    $('#s-name').value = settings.name || ''; $('#s-tag').value = settings.tagline || ''; $('#s-store').value = settings.store || '';
+    sCover = settings.cover || ''; covBusy = false; renderCov();
+    sTheme = themeOf(settings.theme); renderSwatches(); $('#s-disc').value = settings.disc ?? DEF.disc;
+    $('#serr').textContent = ''; $('#sets').showModal();
+  };
+  const saveSettings = async e => {
+    e.preventDefault();
+    const se = t => { $('#serr').textContent = t; };
+    if (!canEdit) return se('Log in to save.');
+    const store = cleanUrl($('#s-store').value);
+    if (store && !safeUrl(store)) return se("That storefront link doesn't look right. It should start with https://");
+    if (covBusy) return se('Wait for the cover photo to finish uploading.');
+    const body = {name: $('#s-name').value.trim() || DEF.name, tagline: $('#s-tag').value.trim(), store, cover: sCover, theme: sTheme, disc: $('#s-disc').value.trim()};
+    const b = $('#sBtn'); b.disabled = true;
+    try { await send({action: 'settings', settings: body}); $('#sets').close(); toast('Page updated'); }
+    catch (x) { lostLogin(x); se(x.message); }
+    b.disabled = false;
+  };
+
+  const lerr = t => { $('#lerr').textContent = t; };
+  const openLogin = () => { $('#l-pw').value = ''; lerr(''); $('#login').showModal(); setTimeout(() => $('#l-pw').focus(), 50); };
+  const doLogin = async e => {
+    e.preventDefault();
+    const pw = $('#l-pw').value;
+    if (!pw) return lerr('Type your password.');
+    const b = $('#lBtn'); b.disabled = true;
+    token = pw;
+    try {
+      await api('/api/login', {method: 'POST'});
+      canEdit = true; keep.set(pw); $('#login').close(); toast('Logged in');
+      try { setData(await api('/api/data')); } catch (x) { render(); }
+    } catch (x) { token = ''; lerr(x.message); }
+    b.disabled = false;
+  };
+  const logout = () => { token = ''; keep.set(''); canEdit = false; render(); if ($('#view').open) $('#view').close(); toast('Logged out'); };
+
+  document.addEventListener('click', e => {
+    if (e.target.tagName === 'DIALOG' && e.target.id === 'view') { e.target.close(); return; }
+    const t = e.target.closest('button'); if (!t) return;
+    const d = t.dataset;
+    if (d.close !== undefined) t.closest('dialog').close();
+    else if (d.open) openView(d.open);
+    else if (d.cat !== undefined) { cat = d.cat; render(); }
+    else if (d.slide) slide(+d.slide);
+    else if (d.edit) openEdit(d.edit);
+    else if (d.del) { delId = d.del; $('#confirm').showModal(); }
+    else if (d.covrm !== undefined) { sCover = ''; renderCov(); }
+    else if (t.id === 'covPick') $('#s-cover').click();
+    else if (d.tp) { sTheme = themeOf(d.tp); renderSwatches(); document.documentElement.dataset.accent = sTheme; }
+    else if (d.settings !== undefined || t.id === 'setBtn') openSettings();
+    else if (d.login !== undefined || t.id === 'loginBtn') openLogin();
+    else if (t.id === 'outBtn') logout();
+    else if (d.rm !== undefined) { photos.splice(+d.rm, 1); renderThumbs(); }
+    else if (d.irm !== undefined) { syncRows(); rows.splice(+d.irm, 1); if (!rows.length) rows.push(blankRow()); renderRows(); }
+    else if (d.iph !== undefined) { rowPick = +d.iph; $('#f-iphoto').click(); }
+    else if (d.add !== undefined || t.id === 'addBtn') openEdit(null);
+    else if (t.id === 'addRow') { syncRows(); rows.push(blankRow()); renderRows(); const ins = document.querySelectorAll('#irows [data-f=name]'); if (ins.length) ins[ins.length - 1].focus(); }
+    else if (t.id === 'pick') $('#f-files').click();
+  });
+
+  $('#yesDel').addEventListener('click', async () => {
+    try { await send({action: 'delete', id: delId}); toast('Look deleted'); if ($('#view').open) $('#view').close(); }
+    catch (x) { lostLogin(x); toast(x.message || 'That did not delete'); }
+    $('#confirm').close();
+  });
+  $('#search').addEventListener('input', e => { q = e.target.value.trim().toLowerCase(); render(); });
+  $('#view').addEventListener('close', () => { if (location.hash) history.replaceState(null, '', location.pathname + location.search); });
+  $('#view').addEventListener('keydown', e => { if (e.key === 'ArrowLeft') slide(-1); if (e.key === 'ArrowRight') slide(1); });
+  $('#f-files').addEventListener('change', e => { addFiles(e.target.files); e.target.value = ''; });
+  $('#s-cover').addEventListener('change', async e => {
+    const f = e.target.files[0]; e.target.value = '';
+    const se = t => { $('#serr').textContent = t; };
+    if (!checkFile(f, se)) return;
+    se(''); covBusy = true; renderCov();
+    try { sCover = await upload(f); }
+    catch (x) { lostLogin(x); se(x.message || 'That photo did not upload. Try it again.'); }
+    covBusy = false; renderCov();
+  });
+  $('#f-iphoto').addEventListener('change', e => { const f = e.target.files[0]; e.target.value = ''; if (rowPick >= 0) addRowPhoto(rowPick, f); });
+  const drop = $('#drop');
+  drop.addEventListener('dragover', e => { e.preventDefault(); drop.classList.add('over'); });
+  drop.addEventListener('dragleave', () => drop.classList.remove('over'));
+  drop.addEventListener('drop', e => { e.preventDefault(); drop.classList.remove('over'); addFiles(e.dataTransfer.files); });
+  $('#form').addEventListener('submit', saveLook);
+  $('#sform').addEventListener('submit', saveSettings);
+  $('#lform').addEventListener('submit', doLogin);
+  $('#sets').addEventListener('close', applySettings);
+
+  const fromHash = () => { const h = location.hash.slice(1); if (h && looks.some(x => x.id === h)) openView(h); };
+  window.addEventListener('hashchange', fromHash);
+
+  const boot = async () => {
+    if (window.__SHOP__) setData(window.__SHOP__);
+    else {
+      applySettings(); render();
+      try { setData(await api('/api/data')); }
+      catch (x) { $('#status').textContent = "This page didn't load. Refresh to try again."; }
+    }
+    fromHash();
+    const saved = keep.get();
+    if (saved) {
+      token = saved;
+      try { await api('/api/login', {method: 'POST'}); canEdit = true; render(); setData(await api('/api/data')); }
+      catch (x) { token = ''; if (x.status === 401) keep.set(''); render(); }
+    }
+    if (!canEdit && new URLSearchParams(location.search).has('edit')) openLogin();
+  };
+  boot();
+}
+</script>
+</body>
+</html>
